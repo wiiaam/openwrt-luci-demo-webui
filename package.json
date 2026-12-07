@@ -1,0 +1,14 @@
+{
+  "name": "openwrt-luci-demo-webui",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The real upstream LuCI web interface, served by a fake OpenWrt backend (ubus/rpcd/UCI emulation) so it runs without a router.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "setup": "scripts/fetch-luci.sh",
+    "start": "node server/main.js",
+    "dev": "node --watch-path=server --watch-path=data server/main.js"
+  }
+}

@@ -1,0 +1,16 @@
+[tools]
+node = "lts"
+
+[tasks.setup]
+description = "Fetch the pinned upstream LuCI sources into vendor/luci"
+run = "scripts/fetch-luci.sh"
+
+[tasks.dev]
+description = "Run the fake LuCI backend on http://localhost:8080"
+depends = ["setup"]
+run = "node --watch-path=server --watch-path=data server/main.js"
+
+[tasks.start]
+description = "Run the fake LuCI backend without file watching"
+depends = ["setup"]
+run = "node server/main.js"

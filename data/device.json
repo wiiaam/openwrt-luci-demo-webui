@@ -1,0 +1,148 @@
+{
+	"_comment": "Runtime facts the fake router reports. UCI config lives in data/etc/config; everything here is what a real device would read from the kernel, netifd, dnsmasq and friends.",
+
+	"release": {
+		"distribution": "OpenWrt",
+		"version": "25.12.1",
+		"revision": "r32051-7e2a9d41bc",
+		"target": "mediatek/filogic",
+		"description": "OpenWrt 25.12.1 r32051-7e2a9d41bc",
+		"builddate": "1761400000"
+	},
+	"luci": { "branch": "LuCI openwrt-25.12 branch", "revision": "26.340.43181~59a6451" },
+	"kernel": "6.12.58",
+	"system": "ARMv8 Processor rev 4",
+	"rootfs_type": "squashfs",
+	"memory_total": 1046474752,
+	"cpus": 4,
+
+	"macs": {
+		"lan1": "94:83:c4:a0:10:01", "lan2": "94:83:c4:a0:10:01", "lan3": "94:83:c4:a0:10:01", "lan4": "94:83:c4:a0:10:01",
+		"br-lan": "94:83:c4:a0:10:01",
+		"wan": "94:83:c4:a0:10:02",
+		"phy0-ap0": "94:83:c4:a0:10:03",
+		"phy1-ap0": "94:83:c4:a0:10:04"
+	},
+
+	"wan": {
+		"ipaddr": "203.0.113.47", "mask": 24, "gateway": "203.0.113.1",
+		"dns": [ "203.0.113.53", "198.51.100.53" ],
+		"ip6prefix": "2001:db8:4f21:7a00::/56",
+		"ip6addr": "2001:db8:4f21:7a00::1d2e", "ip6gw": "fe80::1"
+	},
+
+	"link_speeds": { "lan1": 1000, "lan2": 1000, "lan3": -1, "lan4": 2500, "wan": 2500 },
+
+	"clients": [
+		{ "hostname": "laptop-aroha", "mac": "a4:83:e7:5b:21:9c", "ip": "192.168.1.142", "ip6": "fd3c:9a1e:52b7::8a1", "via": "phy1-ap0", "signal": -48, "rate_rx": 1200900, "rate_tx": 1080600 },
+		{ "hostname": "pixel-9", "mac": "d2:1f:6a:0e:33:41", "ip": "192.168.1.163", "ip6": "fd3c:9a1e:52b7::b17", "via": "phy1-ap0", "signal": -61, "rate_rx": 573500, "rate_tx": 432300 },
+		{ "hostname": "living-room-tv", "mac": "70:2a:d5:9e:11:07", "ip": "192.168.1.120", "via": "lan2" },
+		{ "hostname": "nas", "mac": "3c:7c:3f:21:9a:04", "ip": "192.168.1.10", "via": "lan4", "static": true },
+		{ "hostname": "thermostat", "mac": "18:b4:30:5d:6c:aa", "ip": "192.168.1.187", "via": "phy0-ap0", "signal": -70, "rate_rx": 72200, "rate_tx": 65000 },
+		{ "hostname": "", "mac": "5e:c2:91:44:0b:d8", "ip": "192.168.1.201", "via": "phy0-ap0", "signal": -77, "rate_rx": 26000, "rate_tx": 39000 }
+	],
+
+	"leds": {
+		"green:wan":    { "triggers": [ "none", "timer", "default-on", "netdev", "heartbeat" ], "active_trigger": "netdev", "brightness": 255, "max_brightness": 255 },
+		"blue:status":  { "triggers": [ "none", "timer", "default-on", "netdev", "heartbeat" ], "active_trigger": "default-on", "brightness": 255, "max_brightness": 255 },
+		"white:wlan2g": { "triggers": [ "none", "timer", "default-on", "phy0rx", "phy0tx", "phy0assoc", "phy0radio" ], "active_trigger": "phy0radio", "brightness": 0, "max_brightness": 255 },
+		"white:wlan5g": { "triggers": [ "none", "timer", "default-on", "phy1rx", "phy1tx", "phy1assoc", "phy1radio" ], "active_trigger": "phy1radio", "brightness": 255, "max_brightness": 255 }
+	},
+
+	"mounts": [
+		{ "device": "/dev/root", "mount": "/rom", "size": 9175040, "used": 9175040 },
+		{ "device": "tmpfs", "mount": "/tmp", "size": 512356352, "used": 1310720 },
+		{ "device": "/dev/ubi0_2", "mount": "/overlay", "size": 102170624, "used": 4100096 },
+		{ "device": "overlayfs:/overlay", "mount": "/", "size": 102170624, "used": 4100096 },
+		{ "device": "tmpfs", "mount": "/dev", "size": 524288, "used": 0 },
+		{ "device": "/dev/sda1", "mount": "/mnt/usb", "size": 61514752000, "used": 23891230720 }
+	],
+
+	"block": {
+		"ubiblock0_1": { "dev": "/dev/ubiblock0_1", "type": "squashfs", "version": "4.0", "size": 9175040 },
+		"ubi0_2": { "dev": "/dev/ubi0_2", "uuid": "2a9c4f1e-0b6d-4e77-8d0a-5f3e21c7b9a4", "type": "ubifs", "size": 102170624 },
+		"sda1": { "dev": "/dev/sda1", "uuid": "6a1f2c3e-77b4-4d0e-9a51-0c2b8e7d9f10", "label": "usbdisk", "type": "ext4", "version": "1.0", "size": 61514752000 }
+	},
+
+	"processes": [
+		[ 1, 0, "root", "S", 1556, "/sbin/procd" ],
+		[ 2, 0, "root", "SW", 0, "[kthreadd]" ],
+		[ 412, 1, "ubus", "S", 1064, "/sbin/ubusd" ],
+		[ 413, 1, "root", "S", 812, "/sbin/askfirst /usr/libexec/login.sh" ],
+		[ 857, 1, "root", "S", 1296, "/sbin/urngd" ],
+		[ 1304, 1, "logd", "S", 1236, "/sbin/logd -S 128" ],
+		[ 1338, 1, "root", "S", 2492, "/sbin/rpcd -s /var/run/ubus/ubus.sock -t 30" ],
+		[ 1631, 1, "root", "S", 1100, "/usr/sbin/dropbear -F -P /var/run/dropbear.1.pid -p 22 -K 300 -T 3" ],
+		[ 1702, 1, "root", "S", 4608, "/usr/sbin/hostapd -s -g /var/run/hostapd/global" ],
+		[ 1703, 1, "root", "S", 4224, "/usr/sbin/wpa_supplicant -n -s -g /var/run/wpa_supplicant/global" ],
+		[ 1777, 1, "root", "S", 2232, "/sbin/netifd" ],
+		[ 1814, 1, "root", "S", 1604, "/usr/sbin/odhcpd" ],
+		[ 1956, 1, "root", "S", 1352, "/usr/sbin/uhttpd -f -h /www -r OpenWrt -x /cgi-bin -u /ubus -t 60 -T 30 -k 20 -A 1 -n 3 -N 100 -R -p 0.0.0.0:80 -p [::]:80" ],
+		[ 2203, 1777, "root", "S", 1052, "udhcpc -p /var/run/udhcpc-wan.pid -s /lib/netifd/dhcp.script -f -t 0 -i wan -x hostname:OpenWrt -C -O 121" ],
+		[ 2204, 1777, "root", "S", 1060, "odhcp6c -s /lib/netifd/dhcpv6.script -P0 -t120 wan" ],
+		[ 2398, 1, "ntp", "S", 1052, "/sbin/ujail -t 5 -n ntpd -U ntp -G ntp -C /etc/capabilities/ntpd.json -c -u -r /bin/ubus -r /usr/bin/env -r /usr/bin/jshn -r /usr/sbin/ntpd-hotplug -r /usr/share/libubox/jshn.sh -- /usr/sbin/ntpd -n -N -S /usr/sbin/ntpd-hotplug -p 0.openwrt.pool.ntp.org" ],
+		[ 2471, 1, "dnsmasq", "S", 1588, "/usr/sbin/dnsmasq -C /var/etc/dnsmasq.conf.cfg01411c -k -x /var/run/dnsmasq/dnsmasq.cfg01411c.pid" ],
+		[ 2577, 1, "root", "S", 1104, "/usr/sbin/crond -f -c /etc/crontabs -l 5" ]
+	],
+
+	"syslog": [
+		[ 3, "kern.info", "kernel: [    0.000000] Booting Linux on physical CPU 0x0000000000 [0x410fd034]" ],
+		[ 3, "user.notice", "procd: - early -" ],
+		[ 8, "daemon.info", "procd: - init complete -" ],
+		[ 11, "daemon.notice", "netifd: Interface 'lan' is now up" ],
+		[ 11, "daemon.notice", "netifd: Interface 'loopback' is now up" ],
+		[ 12, "daemon.notice", "netifd: Network device 'wan' link is up" ],
+		[ 13, "daemon.notice", "netifd: wan (2203): udhcpc: broadcasting discover" ],
+		[ 14, "daemon.notice", "netifd: wan (2203): udhcpc: lease of 203.0.113.47 obtained from 203.0.113.1, lease time 86400" ],
+		[ 14, "daemon.notice", "netifd: Interface 'wan' is now up" ],
+		[ 15, "daemon.notice", "netifd: Interface 'wan6' is now up" ],
+		[ 16, "daemon.notice", "hostapd: phy0-ap0: interface state UNINITIALIZED->ENABLED" ],
+		[ 16, "daemon.notice", "hostapd: phy1-ap0: interface state UNINITIALIZED->ENABLED" ],
+		[ 17, "daemon.info", "dnsmasq[1]: started, version 2.90 cachesize 1000" ],
+		[ 18, "user.notice", "firewall: Reloading firewall due to ifup of wan (wan)" ],
+		[ 25, "daemon.info", "hostapd: phy1-ap0: STA a4:83:e7:5b:21:9c IEEE 802.11: associated" ],
+		[ 25, "daemon.notice", "hostapd: phy1-ap0: AP-STA-CONNECTED a4:83:e7:5b:21:9c auth_alg=sae" ],
+		[ 26, "daemon.info", "dnsmasq-dhcp[1]: DHCPACK(br-lan) 192.168.1.142 a4:83:e7:5b:21:9c laptop-aroha" ],
+		[ 41, "daemon.notice", "hostapd: phy1-ap0: AP-STA-CONNECTED d2:1f:6a:0e:33:41 auth_alg=sae" ],
+		[ 42, "daemon.info", "dnsmasq-dhcp[1]: DHCPACK(br-lan) 192.168.1.163 d2:1f:6a:0e:33:41 pixel-9" ],
+		[ 63, "daemon.notice", "hostapd: phy0-ap0: AP-STA-CONNECTED 18:b4:30:5d:6c:aa auth_alg=open" ],
+		[ 64, "daemon.info", "dnsmasq-dhcp[1]: DHCPACK(br-lan) 192.168.1.187 18:b4:30:5d:6c:aa thermostat" ],
+		[ 95, "daemon.info", "dnsmasq-dhcp[1]: DHCPACK(br-lan) 192.168.1.120 70:2a:d5:9e:11:07 living-room-tv" ],
+		[ 130, "daemon.notice", "hostapd: phy0-ap0: AP-STA-CONNECTED 5e:c2:91:44:0b:d8 auth_alg=sae" ],
+		[ 131, "daemon.info", "dnsmasq-dhcp[1]: DHCPACK(br-lan) 192.168.1.201 5e:c2:91:44:0b:d8" ]
+	],
+
+	"dmesg": [
+		"[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x410fd034]",
+		"[    0.000000] Linux version 6.12.58 (builder@buildhost) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.3.0 r32051-7e2a9d41bc) 14.3.0, GNU ld (GNU Binutils) 2.42) #0 SMP Sat Oct 25 12:00:00 2025",
+		"[    0.000000] Machine model: LuCI Demo Router DR-3000",
+		"[    0.000000] Memory: 1014336K/1048576K available",
+		"[    0.000000] smp: Bringing up secondary CPUs ...",
+		"[    0.052481] smp: Brought up 1 node, 4 CPUs",
+		"[    1.218304] mtk_soc_eth 15100000.ethernet eth0: mediatek frame engine at 0xffffffc081a00000, irq 102",
+		"[    1.492117] mt7530-mdio mdio-bus:1f: configuring for fixed/2500base-x link mode",
+		"[    2.017732] ubi0: attached mtd5 (name \"ubi\", size 112 MiB)",
+		"[    2.301908] VFS: Mounted root (squashfs filesystem) readonly on device 254:0.",
+		"[    4.887610] usb 1-1: new high-speed USB device number 2 using xhci-mtk",
+		"[    5.104455] sd 0:0:0:0: [sda] 120324096 512-byte logical blocks: (61.6 GB/57.4 GiB)",
+		"[    5.119093]  sda: sda1",
+		"[    7.640211] EXT4-fs (sda1): mounted filesystem with ordered data mode.",
+		"[   11.003617] br-lan: port 1(lan1) entered forwarding state",
+		"[   11.004002] br-lan: port 4(lan4) entered forwarding state",
+		"[   12.410985] mtk_soc_eth 15100000.ethernet wan: Link is Up - 2.5Gbps/Full - flow control rx/tx",
+		"[   16.218441] br-lan: port 5(phy0-ap0) entered forwarding state",
+		"[   16.302330] br-lan: port 6(phy1-ap0) entered forwarding state"
+	],
+
+	"crontab": "# Reboot every Sunday at 04:00\n0 4 * * 0 sleep 70 && touch /etc/banner && reboot\n",
+	"rc_local": "# Put your custom commands here that should be executed once\n# the system init finished. By default this file does nothing.\n\nexit 0\n",
+	"sysupgrade_conf": "## This file contains files and directories that should\n## be preserved during an upgrade.\n\n# /etc/example.conf\n# /etc/openvpn/\n",
+
+	"init_scripts": [
+		[ "boot", 10, 0, true ], [ "system", 10, 90, true ], [ "sysctl", 11, 0, true ], [ "log", 12, 89, true ],
+		[ "rpcd", 12, 99, true ], [ "dnsmasq", 19, 10, true ], [ "dropbear", 19, 50, true ], [ "firewall", 19, 0, true ],
+		[ "network", 20, 90, true ], [ "odhcpd", 35, 85, true ], [ "uhttpd", 50, 10, true ], [ "cron", 50, 0, true ],
+		[ "sysntpd", 98, 0, true ], [ "gpio_switch", 94, 0, true ], [ "led", 96, 0, true ], [ "wpad", 19, 0, true ],
+		[ "done", 95, 0, true ], [ "umount", 0, 90, false ], [ "sysfixtime", 0, 0, true ], [ "urngd", 0, 0, true ]
+	]
+}
