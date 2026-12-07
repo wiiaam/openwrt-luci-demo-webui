@@ -18,9 +18,13 @@ You can use npm without mise: `npm run setup`, then `npm run dev`. This needs No
 ## Docker
 
 ```sh
+docker run --rm -p 8080:8080 ghcr.io/wiiaam/openwrt-luci-demo-webui:latest
+# or build it yourself:
 docker build -t luci-demo .
 docker run --rm -p 8080:8080 luci-demo
 ```
+
+The [Docker image workflow](.github/workflows/docker.yml) publishes multi-arch images (amd64, arm64) to GHCR: `latest` and the commit SHA on every push to `main`, and version tags for `v*` git tags. Pull requests only build.
 
 The image fetches the pinned LuCI revision at build time (`--build-arg LUCI_REF=<sha|branch>` picks another), runs as the unprivileged `node` user, and listens on `0.0.0.0:8080` inside the container. All the variables under [Configuration](#configuration) work with `-e`, for example `-e LUCI_PASSWORD=admin -e TRUST_PROXY=1`.
 
