@@ -584,3 +584,14 @@ server.listen(PORT, HOST, () => {
 
 server.headersTimeout = 20_000;
 server.requestTimeout = 120_000;
+
+/* Exit promptly on SIGTERM/SIGINT (e.g. `docker stop`, where Node is PID 1
+ * and gets no default signal handling). */
+for (const sig of ['SIGTERM', 'SIGINT']) {
+	process.on(sig, () => {
+		console.log(`[server] ${sig} received, shutting down`);
+		server.close(() => process.exit(0));
+		server.closeAllConnections();
+		setTimeout(() => process.exit(0), 2000).unref();
+	});
+}

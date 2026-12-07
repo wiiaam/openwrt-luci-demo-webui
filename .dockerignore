@@ -1,0 +1,5 @@
+.git
+.state
+vendor
+node_modules
+*.log

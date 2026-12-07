@@ -15,7 +15,17 @@ Open <http://localhost:8080/> and log in as `root` with any password.
 
 You can use npm without mise: `npm run setup`, then `npm run dev`. This needs Node 22 or newer and git.
 
-## What works
+## Docker
+
+```sh
+docker build -t luci-demo .
+docker run --rm -p 8080:8080 luci-demo
+```
+
+The image fetches the pinned LuCI revision at build time (`--build-arg LUCI_REF=<sha|branch>` picks another), runs as the unprivileged `node` user, and listens on `0.0.0.0:8080` inside the container. All the variables under [Configuration](#configuration) work with `-e`, for example `-e LUCI_PASSWORD=admin -e TRUST_PROXY=1`.
+
+The default read-only mode writes nothing, so the container can run with `--read-only`. For persist mode, mount a volume at the state directory: `-v luci-state:/var/lib/luci-demo` and append `--persist` to the command (`docker run … luci-demo node server/main.js --persist`).
+
 
 All 38 pages from luci-mod-status, luci-mod-network, luci-mod-system and luci-app-firewall load without errors, with plausible live data:
 
